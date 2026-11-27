@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golpe, não: segurança digital para Jacobina</title>
+<meta name="description" content="Aprenda a reconhecer os golpes mais comuns no WhatsApp, no Pix e nas compras online. Teste seus conhecimentos no quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--serra:#1e56b8;--serra-esc:#0e2756;--ouro:#f2b01e;--fundo:#f0f5fc;--cartao:#fff;--texto:#0f1d33;--suave:#4a5b78;--borda:#d2deef;--perigo:#b3261e;--ok:#1f7a4d;--tam:18px}
+body.escuro{--fundo:#0b1426;--cartao:#132038;--texto:#eaf1fc;--suave:#a3b4d1;--borda:#243a5e;--serra:#7fb0ff;--serra-esc:#070e1d;--perigo:#ff8f86;--ok:#6fd3a0}
+*{box-sizing:border-box}
+html{font-size:var(--tam);scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.55}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1rem}
+.topo{position:sticky;top:0;z-index:5;background:var(--serra-esc);color:#fff;padding:.5rem 1rem}
+.topo .wrap{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0}
+.topo strong{font-family:"Bricolage Grotesque",sans-serif}
+.topo nav a{color:#fff;text-decoration:none;font-size:.88rem;margin-right:.9rem}
+.topo nav a:hover{text-decoration:underline}
+.ferr button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:.25rem .6rem;font:inherit;font-size:.82rem;cursor:pointer;margin-left:.25rem}
+.hero{background:linear-gradient(180deg,var(--serra-esc),var(--serra));color:#fff;padding:2.6rem 0 4rem;position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:var(--fundo);clip-path:polygon(0 100%,0 70%,12% 40%,22% 60%,38% 15%,52% 50%,66% 25%,80% 60%,92% 35%,100% 55%,100% 100%)}
+.hero h1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:800;max-width:12em}
+.hero h1 span{color:var(--ouro)}
+.hero p{max-width:34em;margin:.9rem 0 1.3rem;color:#dce8fa}
+.btn{font:inherit;font-weight:700;font-size:.95rem;padding:.7rem 1.1rem;border-radius:10px;border:2px solid var(--ouro);background:var(--ouro);color:#0f1d33;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:transparent;color:inherit;border-color:currentColor}
+section{padding:2.4rem 0 .5rem}
+section h2{font-size:1.7rem;margin-bottom:.3rem}
+.sub{color:var(--suave);margin:0 0 1.2rem;max-width:38em}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.tile{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;min-height:7.5rem;padding:.9rem .6rem;background:var(--cartao);color:var(--texto);border:2px solid var(--borda);border-radius:14px;cursor:pointer;font-weight:700;font-size:.92rem;line-height:1.25;transition:border-color .15s,background .15s}
+.tile .ico{font-size:1.9rem}
+.tile:hover{border-color:var(--serra)}
+.tile[aria-pressed=true]{border-color:var(--serra);background:var(--serra);color:#fff}
+body.escuro .tile[aria-pressed=true]{color:#070e1d}
+.detalhe{margin-top:1rem;background:var(--cartao);border:1px solid var(--borda);border-top:5px solid var(--ouro);border-radius:14px;padding:1.2rem 1.3rem}
+.detalhe h3{font-size:1.35rem;margin-bottom:.8rem}
+.detalhe .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.detalhe h4{margin:0 0 .3rem;font-size:.95rem;color:var(--suave)}
+.detalhe p{margin:0}
+.detalhe ul{margin:0;padding-left:1.1rem}
+.faca{background:#2563eb16;border-radius:10px;padding:.7rem .9rem;margin-top:1.1rem}
+.regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.regra{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:1rem}
+.regra h3{font-size:1rem;margin-bottom:.3rem}
+.regra p{margin:0;font-size:.93rem;color:var(--suave)}
+.quiz{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:1.3rem}
+.barra{height:8px;background:var(--borda);border-radius:99px;overflow:hidden;margin-bottom:.4rem}
+.barra div{height:100%;background:var(--ouro);width:0;transition:width .3s}
+.prog{font-size:.85rem;color:var(--suave);margin:0 0 .8rem}
+.cena{font-size:1.1rem;font-weight:600;margin:0 0 1rem;padding:.9rem 1rem;background:var(--fundo);border-radius:10px;border-left:5px solid var(--ouro)}
+.resp{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.resp button{font:inherit;font-weight:700;padding:.85rem;border-radius:10px;border:2px solid var(--serra);background:transparent;color:var(--texto);cursor:pointer}
+.resp button:hover:enabled{background:var(--serra);color:#fff}
+body.escuro .resp button:hover:enabled{color:#070e1d}
+.resp button:disabled{opacity:.55;cursor:default}
+.resp button.certo{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.resp button.errado{background:var(--perigo);border-color:var(--perigo);color:#fff;opacity:1}
+.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;background:var(--fundo)}
+.fb strong{display:block;margin-bottom:.2rem}
+.fb.ok strong{color:var(--ok)} .fb.no strong{color:var(--perigo)}
+.final{text-align:center;padding:.5rem}
+.final .nota{font-family:"Bricolage Grotesque",sans-serif;font-size:3.2rem;font-weight:800;color:var(--serra)}
+.final .acoes{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1rem}
+.final .btn{border-color:var(--serra);background:var(--serra);color:#fff}
+body.escuro .final .btn{color:#070e1d}
+.final .btn.sec{background:transparent;color:var(--serra)}
+.lista{list-style:none;padding:0;margin:0}
+.lista li{background:var(--cartao);border:1px solid var(--borda);border-radius:10px;margin-bottom:.5rem}
+.lista label{display:flex;gap:.7rem;align-items:flex-start;padding:.75rem 1rem;cursor:pointer}
+.lista input{width:1.2rem;height:1.2rem;margin-top:.2rem;accent-color:var(--serra);flex:none}
+.lista input:checked+span{text-decoration:line-through;color:var(--suave)}
+.tel{background:#e3a81c22;border:1px solid var(--ouro);border-radius:10px;padding:.8rem 1rem;margin-top:1rem;font-size:.92rem}
+footer{margin-top:3rem;background:var(--serra-esc);color:#c5d6f0;padding:1.5rem 1rem;font-size:.88rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(150%);background:var(--serra-esc);color:#fff;padding:.7rem 1.2rem;border-radius:10px;transition:transform .25s;z-index:9}
+.toast.on{transform:translateX(-50%)}
+@media(max-width:760px){.grade{grid-template-columns:repeat(2,1fr)}.detalhe .cols{grid-template-columns:1fr}}
+@media(max-width:560px){.topo nav{display:none}.resp{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <strong>Golpe, não</strong>
+  <nav aria-label="Seções"><a href="#golpes">Golpes</a><a href="#regras">Dicas</a><a href="#quiz">Quiz</a><a href="#ajuda">Caí num golpe</a></nav>
+  <div class="ferr" role="group" aria-label="Ajustes de leitura">
+    <button id="menos" aria-label="Diminuir letra">A−</button>
+    <button id="mais" aria-label="Aumentar letra">A+</button>
+    <button id="tema" aria-pressed="false">Modo escuro</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1>Não caia em <span>golpe</span> pelo celular</h1>
+  <p>Conheça os golpes mais comuns de WhatsApp, Pix e compras online, aprenda a se proteger e teste o que aprendeu. Tudo em linguagem simples, feito para Jacobina.</p>
+  <a class="btn" href="#quiz">Fazer o quiz agora</a>
+  <button class="btn sec" id="compTopo">Compartilhar no WhatsApp</button>
+</div></header>
+
+<main class="wrap">
+  <section id="golpes">
+    <h2>Os golpes mais comuns</h2>
+    <p class="sub">Toque em um golpe para ver como funciona, os sinais de alerta e o que fazer.</p>
+    <div class="grade" id="golpesBox"></div>
+    <div class="detalhe" id="detalhe" aria-live="polite"></div>
+  </section>
+
+  <section id="regras">
+    <h2>5 regras de ouro</h2>
+    <p class="sub">Se você lembrar só disto, já evita a maioria dos golpes.</p>
+    <div class="regras">
+      <div class="regra"><h3>Desconfie da pressa</h3><p>Golpista quer que você aja sem pensar. "Hoje", "urgente" e "última chance" são sinais de alerta.</p></div>
+      <div class="regra"><h3>Nunca passe códigos</h3><p>Código do WhatsApp, do banco ou do SMS é só seu. Nenhuma empresa pede isso.</p></div>
+      <div class="regra"><h3>Confirme por outro caminho</h3><p>Recebeu pedido de dinheiro? Ligue para a pessoa no número que você já conhece.</p></div>
+      <div class="regra"><h3>Não clique em links suspeitos</h3><p>Entre no site ou no app oficial digitando você mesmo o endereço.</p></div>
+      <div class="regra"><h3>Ative a verificação em duas etapas</h3><p>No WhatsApp: Configurações, Conta, Confirmação em duas etapas. Cria uma senha extra.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz: isso é golpe?</h2>
+    <p class="sub">10 situações do dia a dia. Leia e escolha se é golpe ou se é seguro.</p>
+    <div class="quiz" id="quizBox" aria-live="polite"></div>
+  </section>
+
+  <section id="ajuda">
+    <h2>Caí num golpe, e agora?</h2>
+    <p class="sub">Quanto mais rápido você agir, maiores as chances de limitar o prejuízo. Marque conforme for fazendo.</p>
+    <ul class="lista" id="passos"></ul>
+    <p class="tel"><strong>Apoio emocional:</strong> cair em golpe acontece com muita gente e a culpa é de quem enganou. Se estiver muito abalado, o CVV atende de graça pelo telefone <strong>188</strong>, 24 horas.</p>
+  </section>
+</main>
+
+<footer>
+  Projeto de extensão universitária · Análise e Desenvolvimento de Sistemas<br>
+  Conteúdo educativo para a comunidade de Jacobina - BA. Este site não pede nenhum dado pessoal seu. Ao terminar o quiz, é registrado apenas que alguém concluiu, de forma anônima e sem guardar suas respostas, para contar quantas pessoas participaram.
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== CONFIGURAÇÃO: cole aqui o link do seu Google Forms de avaliação ===== */
+const LINK_FORMULARIO = "";
+
+/* ===== CONTADOR DO QUIZ (anônimo): ver instruções no chat =====
+   FORM_ENVIO: endereço terminado em /formResponse do seu Google Forms de contagem
+   FORM_CAMPO: nome do campo, algo como "entry.1234567890" */
+const FORM_ENVIO = "https://docs.google.com/forms/d/e/1FAIpQLScPeYfx2nhvjHAB-a_xmqj6UKbCdIE14PhInIK-JG2sblTJOg/formResponse";
+const FORM_CAMPO = "entry.256560030";
+
+const GOLPES = [
+  { n:"Falso parente (Pix)", i:"💸", t:"Falso pedido de Pix (parente com número novo)",
+    como:"Alguém manda mensagem dizendo ser seu filho, sobrinho ou amigo: “mudei de número, salva esse”. Em seguida pede um Pix urgente para pagar uma conta.",
+    sinais:["Número desconhecido com a foto de alguém que você conhece","Pressa e pedido de dinheiro logo no começo","A pessoa não atende ligação nem áudio"],
+    faca:"Ligue para o número antigo da pessoa ou pergunte algo que só ela saberia. Só faça o Pix depois de confirmar." },
+  { n:"WhatsApp clonado", i:"💬", t:"WhatsApp clonado",
+    como:"O golpista pede o código de 6 dígitos que chegou por SMS, dizendo que mandou “por engano”. Com ele, assume sua conta e pede dinheiro para seus contatos.",
+    sinais:["Mensagem de conhecido pedindo um código que você recebeu","Código do WhatsApp chegando sem você ter pedido"],
+    faca:"Nunca passe o código. Ative a confirmação em duas etapas. Se foi clonado, avise seus contatos por outro meio e peça ao WhatsApp para recuperar a conta." },
+  { n:"Link falso (phishing)", i:"🔗", t:"Link falso de banco ou de entrega (phishing)",
+    como:"Chega um SMS ou e-mail dizendo que a conta será bloqueada ou que há uma encomenda parada. O link leva a uma página igual à verdadeira, que rouba seus dados.",
+    sinais:["Link encurtado ou com endereço estranho","Ameaça de bloqueio ou prazo curto","Erros de português e remetente desconhecido"],
+    faca:"Não clique. Abra o app do banco ou o site digitando o endereço, e veja se há mesmo algum aviso lá." },
+  { n:"Falsa central", i:"📞", t:"Falsa central de atendimento",
+    como:"Alguém liga dizendo ser do banco, fala que viu uma compra suspeita e pede senha, código ou que você faça transferências para “proteger” o dinheiro.",
+    sinais:["Pede senha, cartão ou código por telefone","Manda você instalar um aplicativo","Diz que você precisa agir agora"],
+    faca:"Desligue. Banco nunca pede senha nem código por telefone. Ligue você mesmo para o número que está no verso do cartão." },
+  { n:"Vaga de emprego falsa", i:"💼", t:"Vaga de emprego falsa",
+    como:"Anúncio promete bom salário sem experiência. No meio do processo, pedem uma taxa de cadastro, uniforme ou curso, ou seus documentos completos.",
+    sinais:["Cobrança para participar do processo seletivo","Salário muito acima do normal","Contato só por WhatsApp, sem empresa conhecida"],
+    faca:"Empresa séria não cobra para contratar. Pesquise o nome da empresa e desconfie se não achar nada." },
+  { n:"Loja falsa", i:"🛒", t:"Loja ou promoção falsa",
+    como:"Anúncio nas redes com preço muito abaixo do normal, que só aceita Pix. Você paga e o produto nunca chega.",
+    sinais:["Preço absurdamente baixo","Site recém-criado, sem CNPJ ou endereço","Só aceita Pix ou transferência"],
+    faca:"Pesquise o nome da loja junto com a palavra “reclamação”. Prefira pagar com cartão, que permite contestar." },
+  { n:"Comprovante falso", i:"🧾", t:"Comprovante de Pix falso",
+    como:"Quem vende algo recebe uma imagem de comprovante e entrega o produto. O comprovante é falso e o dinheiro nunca caiu.",
+    sinais:["Comprador com pressa para receber o produto","Comprovante só em imagem ou print"],
+    faca:"Confira sempre no seu app do banco se o dinheiro caiu, antes de entregar qualquer coisa." },
+  { n:"Boleto falso", i:"📄", t:"Boleto falso ou adulterado",
+    como:"Você recebe um boleto por e-mail ou WhatsApp que parece verdadeiro, mas o código de barras leva o dinheiro para a conta do golpista.",
+    sinais:["Boleto que chegou sem você esperar","Nome do beneficiário diferente da empresa","Desconto fora do normal para pagar rápido"],
+    faca:"Ao ler o código no app do banco, confira o nome e o CNPJ de quem vai receber. Se não for a empresa certa, não pague." }
+];
+
+const PASSOS = [
+  "Fale com seu banco o quanto antes, pelo app ou pelo telefone do verso do cartão, e peça a contestação do Pix (devolução por fraude).",
+  "Troque as senhas do banco, do e-mail e do WhatsApp, e bloqueie o cartão se passou os dados.",
+  "Guarde provas: prints da conversa, comprovantes, número da conta do golpista e links.",
+  "Registre um boletim de ocorrência. Na Bahia, dá para fazer na Delegacia Online, pelo site da Polícia Civil, ou na delegacia de Jacobina.",
+  "Avise seus contatos se sua conta de WhatsApp foi clonada, para ninguém cair também.",
+  "Denuncie a conta ou o perfil golpista no próprio WhatsApp, Instagram ou Facebook."
+];
+
+const QUIZ = [
+  { t:"Mensagem de número desconhecido: “Oi, pai! Mudei de número, salva aí. Preciso pagar uma conta hoje, pode fazer um Pix?”", golpe:true, e:"Esse é o golpe do falso parente. Antes de pagar, ligue para o número antigo da pessoa e confirme." },
+  { t:"SMS: “Sua conta será bloqueada hoje! Clique no link para atualizar seus dados.”", golpe:true, e:"Banco não ameaça bloqueio por SMS com link. É phishing: o link leva a uma página falsa." },
+  { t:"Você quer tirar uma dúvida com seu banco e liga para o número que está no verso do cartão.", golpe:false, e:"Está certo! Usar o número do cartão ou do app oficial é o jeito seguro de falar com o banco." },
+  { t:"Alguém liga dizendo ser do banco e pede o código que acabou de chegar no seu SMS “para cancelar uma compra suspeita”.", golpe:true, e:"Banco nunca pede código por telefone. Quem pede quer entrar na sua conta." },
+  { t:"Um anúncio de emprego com bom salário pede R$ 50 para “liberar o cadastro”.", golpe:true, e:"Empresa séria não cobra para contratar. Cobrança no processo seletivo é sinal de golpe." },
+  { t:"Um amigo manda: “Mandei um código no seu celular por engano, me passa?”", golpe:true, e:"É o golpe do WhatsApp clonado. O código dá acesso à sua conta, nunca repasse." },
+  { t:"Uma loja desconhecida vende um celular novo por 70% menos que o preço normal e só aceita Pix.", golpe:true, e:"Preço muito abaixo do mercado e só Pix é o combo clássico de loja falsa." },
+  { t:"Você ativa a confirmação em duas etapas no seu WhatsApp.", golpe:false, e:"Ótima atitude! Ela cria uma senha extra e ajuda a evitar clonagem." },
+  { t:"Você vendeu um produto. O comprador mandou um print do comprovante do Pix e você entregou sem olhar seu app do banco.", golpe:true, e:"Comprovante em imagem pode ser falso. Confira sempre se o valor caiu na sua conta antes de entregar." },
+  { t:"Um conhecido pede dinheiro por mensagem, e você liga para ele no número que já tinha para confirmar antes de enviar.", golpe:false, e:"Perfeito. Confirmar por outro caminho é a melhor defesa contra o golpe do falso parente." }
+];
+
+const $ = s => document.querySelector(s);
+const toast = m => { const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.id); toast.id=setTimeout(()=>t.classList.remove("on"),2200); };
+
+/* Golpes: blocos iguais + painel de detalhes */
+function mostrarGolpe(k, rolar){
+  const g = GOLPES[k];
+  document.querySelectorAll(".tile").forEach((b,i)=>b.setAttribute("aria-pressed", i===k));
+  $("#detalhe").innerHTML = `<h3>${g.t}</h3>
+    <div class="cols">
+      <div><h4>Como funciona</h4><p>${g.como}</p></div>
+      <div><h4>Sinais de alerta</h4><ul>${g.sinais.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    </div>
+    <p class="faca"><strong>O que fazer:</strong> ${g.faca}</p>`;
+  if(rolar) $("#detalhe").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+$("#golpesBox").innerHTML = GOLPES.map((g,i)=>`<button class="tile" aria-pressed="false" data-k="${i}"><span class="ico">${g.i}</span>${g.n}</button>`).join("");
+document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>mostrarGolpe(+b.dataset.k,true));
+mostrarGolpe(0,false);
+
+/* Passos */
+$("#passos").innerHTML = PASSOS.map((p,i)=>`<li><label><input type="checkbox"><span>${p}</span></label></li>`).join("");
+
+/* Quiz */
+let atual = 0, acertos = 0;
+function mostrarPergunta(){
+  const q = QUIZ[atual], box = $("#quizBox");
+  box.innerHTML = `
+    <div class="barra"><div style="width:${atual/QUIZ.length*100}%"></div></div>
+    <p class="prog">Pergunta ${atual+1} de ${QUIZ.length}</p>
+    <p class="cena">${q.t}</p>
+    <div class="resp">
+      <button data-r="true">É golpe</button>
+      <button data-r="false">É seguro</button>
+    </div>
+    <div id="fb"></div>`;
+  box.querySelectorAll(".resp button").forEach(b=>b.onclick=()=>responder(b.dataset.r==="true"));
+}
+function responder(escolhaGolpe){
+  const q = QUIZ[atual], acertou = escolhaGolpe===q.golpe;
+  if(acertou) acertos++;
+  document.querySelectorAll(".resp button").forEach(b=>{
+    b.disabled = true;
+    const ehGolpe = b.dataset.r==="true";
+    if(ehGolpe===q.golpe) b.classList.add("certo");
+    else if(ehGolpe===escolhaGolpe) b.classList.add("errado");
+  });
+  const ultimo = atual===QUIZ.length-1;
+  $("#fb").innerHTML = `<div class="fb ${acertou?"ok":"no"}"><strong>${acertou?"Você acertou!":"Não foi dessa vez."}</strong>${q.e}</div>
+    <p style="margin:1rem 0 0"><button class="btn" id="prox" style="border-color:var(--serra);background:var(--serra);color:${document.body.classList.contains("escuro")?"#070e1d":"#fff"}">${ultimo?"Ver meu resultado":"Próxima pergunta"}</button></p>`;
+  $("#prox").onclick = () => { atual++; atual<QUIZ.length ? mostrarPergunta() : mostrarFinal(); };
+  $("#prox").focus();
+}
+/* Contador: registra 1 vez por aparelho, só o aviso de que concluiu (sem nota e sem dado pessoal) */
+function registrarQuiz(){
+  if(!FORM_ENVIO || !FORM_CAMPO) return;
+  try{ if(localStorage.getItem("golpe-nao-contado")) return; }catch(e){}
+  const dados = new URLSearchParams();
+  dados.append(FORM_CAMPO, "Concluiu o quiz");
+  fetch(FORM_ENVIO,{method:"POST",mode:"no-cors",body:dados})
+    .then(()=>{ try{ localStorage.setItem("golpe-nao-contado","1"); }catch(e){} })
+    .catch(()=>{});
+}
+function mostrarFinal(){
+  registrarQuiz();
+  const msg = acertos>=9 ? "Excelente! Você está muito bem preparado para não cair em golpes."
+    : acertos>=6 ? "Muito bom! Você já reconhece boa parte dos golpes. Reveja os que errou."
+    : "Vale revisar a seção de golpes acima. Compartilhe com a família para todo mundo se proteger.";
+  $("#quizBox").innerHTML = `<div class="final">
+    <div class="barra"><div style="width:100%"></div></div>
+    <p>Você acertou</p><div class="nota">${acertos} de ${QUIZ.length}</div><p>${msg}</p>
+    <div class="acoes">
+      <button class="btn" id="compRes">Compartilhar resultado</button>
+      ${LINK_FORMULARIO?`<a class="btn sec" href="${LINK_FORMULARIO}" target="_blank" rel="noopener">Avaliar este site</a>`:""}
+      <button class="btn sec" id="refazer">Refazer o quiz</button>
+    </div></div>`;
+  $("#refazer").onclick = () => { atual=0; acertos=0; mostrarPergunta(); };
+  $("#compRes").onclick = () => compartilhar(`Fiz o quiz "Golpe, não" e acertei ${acertos} de ${QUIZ.length}! Teste você também e aprenda a evitar golpes:`);
+}
+
+/* Compartilhar */
+function compartilhar(texto){
+  const url = location.href.split("#")[0];
+  const link = "https://wa.me/?text="+encodeURIComponent(texto+" "+url);
+  window.open(link,"_blank","noopener");
+}
+$("#compTopo").onclick = () => compartilhar("Aprenda a reconhecer os golpes mais comuns de WhatsApp, Pix e compras online. Vale ler e repassar:");
+
+/* Acessibilidade */
+let tam = 18;
+const ajusta = d => { tam=Math.min(26,Math.max(14,tam+d)); document.documentElement.style.setProperty("--tam",tam+"px"); };
+$("#mais").onclick = () => ajusta(2);
+$("#menos").onclick = () => ajusta(-2);
+$("#tema").onclick = e => {
+  const on = document.body.classList.toggle("escuro");
+  e.target.setAttribute("aria-pressed", on);
+  e.target.textContent = on ? "Modo claro" : "Modo escuro";
+};
+
+mostrarPergunta();
+</script>
+</body>
+</html>
