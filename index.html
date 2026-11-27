@@ -11,16 +11,19 @@
 :root{--serra:#1e56b8;--serra-esc:#0e2756;--ouro:#f2b01e;--fundo:#f0f5fc;--cartao:#fff;--texto:#0f1d33;--suave:#4a5b78;--borda:#d2deef;--perigo:#b3261e;--ok:#1f7a4d;--tam:18px}
 body.escuro{--fundo:#0b1426;--cartao:#132038;--texto:#eaf1fc;--suave:#a3b4d1;--borda:#243a5e;--serra:#7fb0ff;--serra-esc:#070e1d;--perigo:#ff8f86;--ok:#6fd3a0}
 *{box-sizing:border-box}
-html{font-size:var(--tam);scroll-behavior:smooth;scroll-padding-top:4rem}
+html{font-size:var(--tam);scroll-behavior:smooth;scroll-padding-top:7.5rem}
 body{margin:0;background:var(--fundo);color:var(--texto);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.55}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 .wrap{max-width:960px;margin:0 auto;padding:0 1rem}
-.topo{position:sticky;top:0;z-index:5;background:var(--serra-esc);color:#fff;padding:.5rem 1rem}
-.topo .wrap{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0}
+.topo{position:sticky;top:0;z-index:5;background:var(--serra-esc);color:#fff;padding:.55rem 0 0;box-shadow:0 2px 10px #0004}
+.topo .wrap{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .topo strong{font-family:"Bricolage Grotesque",sans-serif}
-.topo nav a{color:#fff;text-decoration:none;font-size:.88rem;margin-right:.9rem}
-.topo nav a:hover{text-decoration:underline}
+.menu{padding:.55rem 0}
+.menu .wrap{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none}
+.menu a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;padding:.5rem 1.1rem;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff4d;transition:background .15s}
+.menu a:hover{background:#ffffff3a}
+.menu a.ativo{background:var(--ouro);border-color:var(--ouro);color:#0f1d33}
 .ferr button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:.25rem .6rem;font:inherit;font-size:.82rem;cursor:pointer;margin-left:.25rem}
 .hero{background:linear-gradient(180deg,var(--serra-esc),var(--serra));color:#fff;padding:2.6rem 0 4rem;position:relative}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:var(--fundo);clip-path:polygon(0 100%,0 70%,12% 40%,22% 60%,38% 15%,52% 50%,66% 25%,80% 60%,92% 35%,100% 55%,100% 100%)}
@@ -80,20 +83,24 @@ footer{margin-top:3rem;background:var(--serra-esc);color:#c5d6f0;padding:1.5rem 
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(150%);background:var(--serra-esc);color:#fff;padding:.7rem 1.2rem;border-radius:10px;transition:transform .25s;z-index:9}
 .toast.on{transform:translateX(-50%)}
 @media(max-width:760px){.grade{grid-template-columns:repeat(2,1fr)}.detalhe .cols{grid-template-columns:1fr}}
-@media(max-width:560px){.topo nav{display:none}.resp{grid-template-columns:1fr}}
+@media(max-width:560px){.resp{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="topo"><div class="wrap">
-  <strong>Golpe, não</strong>
-  <nav aria-label="Seções"><a href="#golpes">Golpes</a><a href="#regras">Dicas</a><a href="#quiz">Quiz</a><a href="#ajuda">Caí num golpe</a></nav>
-  <div class="ferr" role="group" aria-label="Ajustes de leitura">
-    <button id="menos" aria-label="Diminuir letra">A−</button>
-    <button id="mais" aria-label="Aumentar letra">A+</button>
-    <button id="tema" aria-pressed="false">Modo escuro</button>
+<div class="topo">
+  <div class="wrap">
+    <strong>Golpe, não</strong>
+    <div class="ferr" role="group" aria-label="Ajustes de leitura">
+      <button id="menos" aria-label="Diminuir letra">A−</button>
+      <button id="mais" aria-label="Aumentar letra">A+</button>
+      <button id="tema" aria-pressed="false">Modo escuro</button>
+    </div>
   </div>
-</div></div>
+  <nav class="menu" aria-label="Seções do site"><div class="wrap">
+    <a href="#golpes">Golpes</a><a href="#regras">Dicas</a><a href="#quiz">Quiz</a><a href="#ajuda">Caí num golpe</a>
+  </div></nav>
+</div>
 
 <header class="hero"><div class="wrap">
   <h1>Não caia em <span>golpe</span> pelo celular</h1>
@@ -191,7 +198,7 @@ const PASSOS = [
   "Fale com seu banco o quanto antes, pelo app ou pelo telefone do verso do cartão, e peça a contestação do Pix (devolução por fraude).",
   "Troque as senhas do banco, do e-mail e do WhatsApp, e bloqueie o cartão se passou os dados.",
   "Guarde provas: prints da conversa, comprovantes, número da conta do golpista e links.",
-  "Registre um boletim de ocorrência. Na Bahia, dá para fazer na Delegacia Online, pelo site da Polícia Civil, ou na delegacia de Jacobina.",
+  "Registre um boletim de ocorrência na delegacia mais próxima ou pela Delegacia Online, no site da Polícia Civil do seu estado.",
   "Avise seus contatos se sua conta de WhatsApp foi clonada, para ninguém cair também.",
   "Denuncie a conta ou o perfil golpista no próprio WhatsApp, Instagram ou Facebook."
 ];
@@ -306,6 +313,16 @@ $("#tema").onclick = e => {
   e.target.setAttribute("aria-pressed", on);
   e.target.textContent = on ? "Modo claro" : "Modo escuro";
 };
+
+/* Destaca no menu a seção que está na tela */
+const links = [...document.querySelectorAll(".menu a")];
+function marcarMenu(){
+  let atual = null;
+  links.forEach(a=>{ const el=document.querySelector(a.getAttribute("href")); if(el && el.getBoundingClientRect().top < window.innerHeight*0.4) atual=a; });
+  links.forEach(a=>a.classList.toggle("ativo", a===atual));
+}
+window.addEventListener("scroll", marcarMenu, {passive:true});
+marcarMenu();
 
 mostrarPergunta();
 </script>
